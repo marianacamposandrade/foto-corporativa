@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotos Corporativas SP | Fotografia Profissional para Empresas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect fill="%23ffffff" fill-opacity="0.03" width="50" height="50"/></svg>');
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100px); }
+        }
+        
+        .banner h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .intro {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 50px;
+        }
+        
+        .intro h2 {
+            color: #1e3a8a;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-left: 5px solid #2563eb;
+            padding-left: 20px;
+        }
+        
+        .intro p {
+            font-size: 1.15em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #2563eb;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 30px rgba(37,99,235,0.2);
+        }
+        
+        .service-card h3 {
+            color: #1e3a8a;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .service-card .emoji {
+            font-size: 1.3em;
+        }
+        
+        .service-card p {
+            color: #666;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+        
+        .highlight-section {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 0 5px 25px rgba(37,99,235,0.3);
+        }
+        
+        .highlight-section h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .highlight-section ul {
+            list-style: none;
+            columns: 2;
+            column-gap: 40px;
+        }
+        
+        .highlight-section li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .highlight-section li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #60a5fa;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        
+        a:hover {
+            color: #1e40af;
+            border-bottom-color: #1e40af;
+        }
+        
+        .cta-section {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 50px;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.08);
+        }
+        
+        .cta-section h2 {
+            color: #1e3a8a;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+        
+        .detail-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+        
+        .detail-section h3 {
+            color: #1e3a8a;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-left: 4px solid #2563eb;
+            padding-left: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .banner h1 {
+                font-size: 2em;
+            }
+            
+            .highlight-section ul {
+                columns: 1;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <h1>📸 Fotos Corporativas SP</h1>
+        <p>Soluções Fotográficas Profissionais para Elevar a Imagem do Seu Negócio</p>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 Fotos Corporativas de Excelência em São Paulo</h2>
+            <p>No ambiente empresarial contemporâneo, onde a comunicação visual desempenha papel fundamental, investir em fotos corporativas profissionais deixou de ser um diferencial para se tornar uma necessidade estratégica. Nossa especialização em <a href="https://www.wonderproducoes.com.br/post/retrato-corporativo">Retrato Corporativo</a> garante que sua empresa projete uma imagem de credibilidade, seriedade e profissionalismo em todos os pontos de contato com clientes, parceiros e colaboradores.</p>
+            
+            <p>Como referência em <a href="https://www.wonderproducoes.com.br/post/fotografo-corporativo-sao-paulo">Fotógrafo Corporativo SP</a>, desenvolvemos projetos fotográficos completos que contemplam desde retratos individuais de executivos até coberturas extensas de eventos corporativos. Compreendemos profundamente as nuances da comunicação visual empresarial e trabalhamos para que cada imagem produzida reflita os valores, a cultura e o posicionamento da sua organização no mercado.</p>
+            
+            <p>Nossa expertise em <a href="https://www.wonderproducoes.com.br/post/foto-corporativa">Foto Corporativa em São Paulo</a> se estende por toda a região metropolitana, oferecendo flexibilidade para atender empresas de todos os portes e segmentos. Combinamos equipamentos de última geração, técnicas avançadas de iluminação e um olhar experiente para criar imagens que não apenas documentam, mas efetivamente comunicam a essência do seu negócio.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <h3><span class="emoji">👔</span> Retratos Executivos Premium</h3>
+                <p>Produção de fotos corporativas de alto padrão para lideranças e executivos. Imagens que comunicam autoridade, expertise e confiabilidade, essenciais para materiais institucionais, websites corporativos e apresentações estratégicas. Utilizamos técnicas de iluminação refinadas e composições clássicas.</p>
+            </div>
+            
+            <div class="service-card">
+                <h3><span class="emoji">💼</span> Perfis Profissionais Digitais</h3>
+                <p>Fotos corporativas otimizadas especificamente para plataformas digitais como LinkedIn, websites institucionais e assinaturas de email. Criamos imagens que aumentam sua visibilidade online, reforçam sua marca pessoal e geram mais oportunidades de negócios através de uma presença visual impactante.</p>
+            </div>
+            
+            <div class="service-card">
+                <h3><span class="emoji">👥</span> Fotografia Corporativa de Times</h3>
+                <p>Registro fotográfico de equipes completas mantendo padronização visual e identidade corporativa. Ideal para organogramas, páginas "Quem Somos" de websites e materiais de comunicação interna. Garantimos consistência estética em todas as fotografias do grupo.</p>
+            </div>
+            
+            <div class="service-card">
+                <h3><span class="emoji">🏢</span> Fotografia Corporativa in Company</h3>
+                <p>Sessões fotográficas realizadas no ambiente corporativo do cliente, capturando profissionais em seus espaços de trabalho reais. Essa abordagem transmite autenticidade e permite mostrar a infraestrutura e ambiente da empresa, agregando contexto às imagens corporativas.</p>
+            </div>
+            
+            <div class="service-card">
+                <h3><span class="emoji">🎨</span> Conceitos Fotográficos Personalizados</h3>
+                <p>Desenvolvimento de projetos fotográficos sob medida para empresas que buscam identidade visual única e diferenciada. Criamos conceitos autorais que traduzem visualmente a personalidade da marca, perfeito para startups inovadoras e empresas criativas.</p>
+            </div>
+            
+            <div class="service-card">
+                <h3><span class="emoji">📱</span> Banco de Imagens Corporativo</h3>
+                <p>Criação de acervo fotográfico extenso e diversificado para uso contínuo nas comunicações da empresa. Fornecemos múltiplas opções de enquadramentos, poses e expressões, garantindo material visual consistente para diversos canais de comunicação ao longo do ano.</p>
+            </div>
+        </div>
+        
+        <div class="highlight-section">
+            <h2>✨ Por Que Escolher Nossa <a href="https://www.wonderproducoes.com.br/post/fotografia" style="color: #93c5fd; border-bottom-color: #93c5fd;">Fotografia</a> Corporativa</h2>
+            <ul>
+                <li>Tecnologia fotográfica de ponta e equipamentos profissionais</li>
+                <li>Sistema de iluminação avançada para resultados impecáveis</li>
+                <li>Orientação especializada de postura e expressão</li>
+                <li>Pós-produção meticulosa e refinamento de imagens</li>
+                <li>Prazo de entrega ágil em até 7 dias úteis</li>
+                <li>Imagens em resolução máxima para impressão</li>
+                <li>Formatos adaptados para diferentes plataformas digitais</li>
+                <li>Flexibilidade para sessões em estúdio ou no cliente</li>
+                <li>Consultoria fotográfica personalizada</li>
+                <li>Agendamento adaptável à rotina executiva</li>
+                <li>Planos corporativos escaláveis para empresas</li>
+                <li>Absoluta confidencialidade e profissionalismo</li>
+            </ul>
+        </div>
+        
+        <div class="detail-section">
+            <h3>🎬 Metodologia de Produção Fotográfica Corporativa</h3>
+            <p>Nossa metodologia de trabalho em fotografia corporativa é estruturada em etapas bem definidas que garantem excelência nos resultados. Iniciamos com um briefing detalhado onde mapeamos as necessidades específicas da empresa, o perfil dos profissionais que serão fotografados e os objetivos de comunicação que as imagens devem atender. Analisamos a identidade visual corporativa para assegurar alinhamento completo.</p>
+            
+            <p>Durante a execução da sessão fotográfica, que pode variar de 30 minutos para retratos individuais até jornadas completas para grandes equipes, nossa equipe conduz cada participante com atenção e respeito ao tempo disponível. Aplicamos técnicas especializadas para que mesmo pessoas desconfortáveis diante de câmeras se sintam à vontade, resultando em fotografias naturais e profissionais simultaneamente.</p>
+            
+            <p>Na fase de pós-produção, cada imagem passa por rigoroso processo de edição profissional. Realizamos correções de cor, ajustes de exposição, tratamento de pele preservando a aparência natural e otimização de nitidez. As entregas incluem múltiplas versões de cada foto: alta resolução para materiais impressos, versões web otimizadas e formatos específicos para cada rede social corporativa.</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3>🏆 Portfólio Completo de Serviços Fotográficos Empresariais</h3>
+            <p><strong>Cobertura de Eventos Corporativos:</strong> Documentação fotográfica profissional de convenções, seminários, lançamentos de produtos, confraternizações e eventos institucionais. Capturamos momentos estratégicos, interações importantes e atmosfera geral do evento para uso em relatórios, comunicações e arquivos históricos da empresa.</p>
+            
+            <p><strong>Fotografia de Produtos Corporativos:</strong> Serviço complementar de fotografia de produtos para empresas que necessitam imagens comerciais de alta qualidade. Produzimos fotografias técnicas, publicitárias e para e-commerce com iluminação especializada que valoriza características específicas de cada produto.</p>
+            
+            <p><strong>Produção de Conteúdo Audiovisual:</strong> Expandimos nossos serviços fotográficos com produção de vídeos institucionais, depoimentos filmados e conteúdo multimídia para comunicação integrada. Oferecemos soluções completas que combinam fotografia e vídeo em projetos corporativos abrangentes.</p>
+            
+            <p><strong>Documentação de Marcos Corporativos:</strong> Registro fotográfico de momentos significativos como inaugurações de novos espaços, celebrações de aniversário da empresa, premiações e conquistas institucionais. Criamos narrativas visuais que documentam a evolução e os sucessos da organização.</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3>💡 Valor Estratégico das Fotos Corporativas Profissionais</h3>
+            <p>Pesquisas de mercado demonstram consistentemente que empresas com fotografia corporativa profissional geram mais credibilidade e confiança junto a clientes e parceiros. Em um mercado saturado de informações visuais, imagens bem produzidas destacam a empresa da concorrência e comunicam imediatamente padrões elevados de qualidade e profissionalismo.</p>
+            
+            <p>Para organizações, manter coerência visual em todos os materiais de comunicação fortalece significativamente a identidade de marca. Quando todos os colaboradores são fotografados com o mesmo padrão de qualidade, iluminação e estilo, a empresa projeta uma imagem de organização, cuidado com detalhes e compromisso com a excelência que se reflete na percepção sobre seus produtos e serviços.</p>
+            
+            <p>No contexto de recrutamento e employer branding, fotos corporativas autênticas e bem executadas humanizam a marca empregadora, atraem talentos qualificados e aumentam o engajamento de colaboradores atuais. A fotografia corporativa moderna vai além da formalidade tradicional, buscando capturar a cultura organizacional e o espírito da empresa de forma genuína e atraente.</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3>📍 Cobertura Fotográfica em São Paulo e Grande SP</h3>
+            <p>Operamos com estrutura completa em São Paulo, oferecendo tanto sessões em nosso estúdio profissional quanto atendimento in company em toda região metropolitana. Nosso estúdio dispõe de infraestrutura técnica avançada, múltiplas opções de fundos fotográficos, sistema de iluminação modular e ambiente climatizado que garante conforto durante as sessões.</p>
+            
+            <p>Para atendimentos externos, mobilizamos equipe completa com equipamento profissional portátil, montando estrutura de estúdio temporário nas instalações do cliente. Essa modalidade oferece máxima conveniência para empresas que precisam fotografar grandes volumes de colaboradores, permitindo que todos sejam atendidos sem deslocamentos, otimizando o tempo produtivo da organização.</p>
+            
+            <p>Nossa área de atuação abrange todas as regiões da capital paulista e municípios da região metropolitana incluindo ABC Paulista, Guarulhos, Osasco, Barueri, Taboão da Serra e demais cidades do entorno. Possuímos experiência consolidada em trabalhar nos mais variados tipos de ambientes corporativos, de escritórios corporativos a plantas industriais.</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3>🎓 Fotografia Corporativa por Setor Profissional</h3>
+            <p><strong>Alta Liderança e C-Level:</strong> Para presidentes, diretores estatutários e membros de conselhos, desenvolvemos retratos que comunicam liderança estratégica, experiência e visão de longo prazo. Utilizamos composições mais formais e iluminação que confere autoridade natural às imagens.</p>
+            
+            <p><strong>Setores Criativos e Inovação:</strong> Profissionais de tecnologia, design, marketing e áreas criativas geralmente valorizam fotos corporativas menos convencionais. Criamos imagens que equilibram profissionalismo com personalidade, refletindo a natureza inovadora dessas áreas.</p>
+            
+            <p><strong>Área da Saúde:</strong> Para instituições médicas, clínicas e profissionais de saúde, produzimos fotografias que transmitem competência técnica aliada a empatia e cuidado humano. O equilíbrio entre profissionalismo e acessibilidade é fundamental neste segmento.</p>
+            
+            <p><strong>Setor Jurídico e Consultoria:</strong> Escritórios de advocacia, consultorias estratégicas e auditorias requerem fotografia corporativa que transmita seriedade, discrição e expertise profunda. Nosso estilo para este segmento enfatiza elegância sóbria e credibilidade.</p>
+            
+            <p><strong>Empreendedorismo e Startups:</strong> Empresas emergentes e empreendedores digitais buscam fotografia corporativa que reflita dinamismo, ousadia e visão inovadora, mantendo o profissionalismo necessário para estabelecer credibilidade no mercado.</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3>🔧 Orientações para Sessão de Fotos Corporativas</h3>
+            <p>Para maximizar os resultados da sessão fotográfica, fornecemos guia completo de preparação aos participantes. Recomendamos vestuário profissional em cores sólidas neutras, evitando estampas complexas ou cores muito vibrantes que podem desviar atenção do rosto. Tons como azul marinho, cinza, preto e branco são sempre escolhas seguras e elegantes para fotos corporativas.</p>
+            
+            <p>Orientamos que profissionais masculinos considerem fazer barba ou aparar barba e cabelo próximo à data da sessão. Profissionais femininas podem optar por maquiagem profissional discreta que realça características naturais sem criar aparência artificial. Óculos de uso regular devem ser utilizados nas fotos - dominamos técnicas para eliminar reflexos indesejados.</p>
+            
+            <p>É fundamental chegar à sessão bem descansado, hidratado e com tempo suficiente para relaxar antes de iniciar. Evite alimentos muito salgados nos dias anteriores para prevenir inchaço facial. Chegue alguns minutos antes do horário agendado para se ambientar e receber orientações finais da equipe. Nosso objetivo é que todos se sintam confortáveis e confiantes durante todo o processo.</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3>⚡ Planos e Investimento em Fotografia Corporativa</h3>
+            <p>Estruturamos planos flexíveis que atendem desde profissionais liberais que necessitam atualizar fotos individuais até grandes corporações com centenas de colaboradores. Nossos pacotes são abrangentes, incluindo sessão fotográfica completa, edição profissional de todas as imagens selecionadas, entrega em formatos variados e suporte técnico para dúvidas sobre aplicação das fotografias.</p>
+            
+            <p>Para empresas com demandas maiores, oferecemos planos corporativos diferenciados com condições especiais. Quanto maior o volume de profissionais fotografados, mais competitivo o investimento por pessoa. Estes planos podem contemplar múltiplas sessões ao longo de semanas ou meses, acomodando calendários de diferentes áreas e níveis hierárquicos.</p>
+            
+            <p>Também desenvolvemos soluções de fotografia corporativa express para eventos, onde instalamos estúdio móvel no local e fotografamos participantes de forma eficiente. Cada pessoa passa por sessão individualizada de 5 a 10 minutos, recebendo suas imagens editadas profissionalmente em prazo acordado após o evento.</p>
+        </div>
+        
+        <div class="cta-section">
+            <h2>📞 Eleve o Padrão Visual da Sua Empresa</h2>
+            <p>Entre em contato e descubra como nossas soluções de fotografia corporativa podem transformar a comunicação visual da sua organização. Trabalhamos com dedicação, profissionalismo e foco em resultados que excedem expectativas. Agende uma consulta sem compromisso e conheça nosso extenso portfólio de projetos realizados para empresas líderes em seus segmentos em São Paulo e região metropolitana.</p>
+            <p style="margin-top: 30px; font-size: 1.1em;"><strong>Investir em fotos corporativas profissionais é decisão estratégica que impacta diretamente a percepção de qualidade, credibilidade e sucesso da sua empresa. Estamos preparados para capturar a excelência do seu negócio!</strong></p>
+        </div>
+    </div>
+</body>
+</html>
